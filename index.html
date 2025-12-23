@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Rhythm Factory - 인형공장</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;700;900&family=Playfair+Display:wght@700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <!-- 메인 화면 -->
+    <div id="main-screen" class="screen active">
+        <div class="factory-bg"></div>
+        <div class="main-content">
+            <div class="factory-sign">
+                <h1 class="title">RHYTHM FACTORY</h1>
+                <p class="subtitle">인형공장</p>
+                <div class="est">- Est. 1920 -</div>
+            </div>
+            <p class="slogan">리듬에 맞춰 찍어내자! 뽀짝뽀짝</p>
+            <div class="doll-preview">
+                <div class="conveyor-belt">
+                    <div class="doll-item doll-brown"></div>
+                    <div class="doll-item doll-pink"></div>
+                    <div class="doll-item doll-spotted"></div>
+                    <div class="doll-item doll-white"></div>
+                </div>
+            </div>
+            <button id="start-btn" class="btn-wood">
+                <span>게임 시작</span>
+            </button>
+            <div class="instructions">
+                <p>키보드 <kbd>A</kbd> <kbd>S</kbd> <kbd>D</kbd> <kbd>F</kbd> 로 노트를 입력하세요</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- 플레이 화면 -->
+    <div id="play-screen" class="screen">
+        <div class="play-header">
+            <div class="score-display">
+                <span class="label">점수</span>
+                <span id="score">0</span>
+            </div>
+            <div class="combo-display">
+                <span id="combo">0</span>
+                <span class="label">COMBO</span>
+            </div>
+            <div class="progress-display">
+                <div class="progress-bar">
+                    <div id="progress-fill" class="progress-fill"></div>
+                </div>
+            </div>
+        </div>
+        <div class="canvas-container">
+            <canvas id="game-canvas"></canvas>
+            <div id="judgment-text" class="judgment-text"></div>
+        </div>
+        <div class="lane-labels">
+            <div class="lane-key-group">
+                <span class="lane-key">A</span>
+                <span class="lane-item-name">실</span>
+            </div>
+            <div class="lane-key-group">
+                <span class="lane-key">S</span>
+                <span class="lane-item-name">단추</span>
+            </div>
+            <div class="lane-key-group">
+                <span class="lane-key">D</span>
+                <span class="lane-item-name">바늘</span>
+            </div>
+            <div class="lane-key-group">
+                <span class="lane-key">F</span>
+                <span class="lane-item-name">솜</span>
+            </div>
+        </div>
+    </div>
+
+    <!-- 결과 화면 -->
+    <div id="result-screen" class="screen">
+        <div class="result-content">
+            <h2 class="result-title">인형 완성!</h2>
+            <div class="doll-result-container">
+                <div id="result-doll" class="result-doll"></div>
+                <div id="grade-badge" class="grade-badge">S</div>
+            </div>
+            <div class="result-stats">
+                <div class="stat-item">
+                    <span class="stat-label">Perfect</span>
+                    <span id="result-perfect" class="stat-value perfect">0</span>
+                </div>
+                <div class="stat-item">
+                    <span class="stat-label">Good</span>
+                    <span id="result-good" class="stat-value good">0</span>
+                </div>
+                <div class="stat-item">
+                    <span class="stat-label">Miss</span>
+                    <span id="result-miss" class="stat-value miss">0</span>
+                </div>
+                <div class="stat-item total">
+                    <span class="stat-label">최종 점수</span>
+                    <span id="result-score" class="stat-value">0</span>
+                </div>
+            </div>
+            <div class="result-message" id="result-message"></div>
+            <button id="retry-btn" class="btn-wood">
+                <span>다시 만들기</span>
+            </button>
+        </div>
+    </div>
+
+    <script src="js/audio.js"></script>
+    <script src="js/game.js"></script>
+</body>
+</html>
+
